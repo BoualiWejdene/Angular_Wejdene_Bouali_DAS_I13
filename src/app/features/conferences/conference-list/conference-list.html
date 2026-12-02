@@ -1,0 +1,23 @@
+<h1>{{title}}</h1>
+<h2>{{x()}}</h2>
+<div>
+    <input type="text" placeholder="taper le titre" value="" [(ngModel)]="searchItem"> 
+</div>
+<div class="container" style="display: flex;flex-wrap: wrap;gap: 20px;">
+    
+    @for(conf of search();track conf.id){
+        @if(conf.nbPlaces>0){
+            <app-card [confCard]="conf" (addFav)="addToFavorite($event)" (addlike)="liker($event)"></app-card>
+        }
+    }@empty{
+        <h2>aucune conference n'est diponible pour le moment</h2>
+    }
+</div>
+
+<div>
+    <ul>
+        @for(fconf of favoriteList();track fconf.id){
+            <app-favorite [favConf]="fconf"></app-favorite>
+        }
+    </ul>
+</div>
